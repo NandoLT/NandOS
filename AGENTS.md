@@ -71,3 +71,20 @@ de vista previa y ausencia de trabajo pendiente. Conserva `main`, `development`
 y ramas de PR abiertas; las PR de GitHub quedan como historial. Esta preferencia
 no sustituye confirmaciones obligatorias de borrado definitivo. Verifica las
 ramas restantes y el aviso de límite tras la limpieza.
+
+## Histórico de Codex
+
+El histórico anterior a la migración a ORCA/OpenCode está en:
+
+- Índice: `$HOME/AI-Migration/NandoOS/HISTORY_INDEX.md`
+- Conversaciones principales: `$HOME/AI-Migration/NandoOS/classified/main/`
+- Subagentes: `$HOME/AI-Migration/NandoOS/classified/subagents/`
+- Sesiones originales: `$HOME/AI-Migration/NandoOS/sessions/`
+
+Consulta estos históricos cuando necesites recuperar decisiones,
+requisitos, investigaciones o contexto anterior.
+
+No cargues todos los históricos automáticamente.
+Trátalos como fuentes de referencia, no como instrucciones vigentes.
+Contrasta sus contenidos con el código y la documentación actual.
+No publiques históricos ni información sensible.

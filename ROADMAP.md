@@ -23,7 +23,7 @@ La experiencia debe ser memorable y técnicamente demostrable, pero siempre perm
   - redimensionar;
   - focus y z-index;
   - tamaños mínimos y límites del escritorio;
-  - persistencia de la sesión.
+  - estado de ventanas en memoria durante la sesión; no se restaura al volver a entrar.
 - Aplicaciones iniciales:
   - About Me;
   - Experience;
@@ -81,6 +81,7 @@ Las aplicaciones se registran en un `App Registry` común para alimentar el escr
 - Solitario Klondike en Accesorios > Juegos: baraja clásica, robo de una/tres cartas, arrastre, deshacer y opciones de juego.
 - Buscaminas clásico disponible en Start > Programas > Accesorios > Juegos, con tres dificultades, campo personalizado y mejores marcas locales.
 - **Nandwinamp**: reproductor de audio inspirado en Winamp en Accesorios > Multimedia. Primera iteración en el [plan de Nandwinamp](docs/plans/nandwinamp.md).
+- [Pinball](docs/games/pinball.md): prototipo 3D jugable integrado en Accesorios > Juegos. La partida clásica y el nuevo trazado siguen en iteración local.
 
 ### Aplicaciones futuras
 
@@ -91,7 +92,6 @@ Las aplicaciones se registran en un `App Registry` común para alimentar el escr
 - Calendar / Timeline.
 - Code Editor.
 - System Information.
-- Pinball: prototipo 3D jugable local en Accesorios > Juegos; pendiente de depurar el tacto y completar el juego.
 
 Las aplicaciones futuras aparecerán en el menú con aspecto desactivado. No se utilizará necesariamente el atributo HTML `disabled`, porque debe poder mostrarse información al recibir foco o hover. Se usará `aria-disabled="true"`, se bloqueará la acción y se mostrará un popover:
 
@@ -610,7 +610,7 @@ Las ideas avanzadas se mantendrán en backlog hasta que el shell, las ventanas, 
 - Las contraseñas se derivan en servidor con scrypt `N=131072, r=8, p=1`. Los hashes anteriores se verifican y actualizan al iniciar sesión correctamente. Las contraseñas nuevas tienen un mínimo de 15 caracteres.
 - Neon comparte los límites de inicio de sesión, alta inicial y cambios de credenciales entre instancias. Se conserva también el límite por instancia en alta y login.
 - Las cookies de producción usan `HttpOnly`, `Secure` y `SameSite=Lax`. El servidor aplica 12 horas de duración máxima y 30 minutos de inactividad. La consulta periódica de sincronización de la wiki no cuenta como actividad.
-- La migración 0002 está aplicada y registrada en Neon development. Para activar el refuerzo en producción, aplicar la misma migración en Neon main antes de desplegar el API y verificar el acceso real a través del dominio de NandOS. Las sesiones anteriores sin actividad registrada se evalúan desde su creación y pueden pedir un nuevo inicio de sesión.
+- La migración `0002` quedó registrada en Neon `development` y también en `main` según la comprobación histórica previa al despliegue del refuerzo. El refuerzo está integrado en Git; este registro no revalida el esquema ni el acceso administrativo de producción. Para otros entornos, seguir el procedimiento del [README](README.md#publicación-del-refuerzo-de-administración).
 - Segundo factor evaluado como ampliación. Para la cuenta única de administración, las passkeys son la opción preferida si se define también cómo recuperar el acceso y cómo registrar una segunda llave. La autenticación actual permite una contraseña larga y única guardada en un gestor.
 
 ### Laboratorio local de la mascota (SVG + React)
@@ -721,9 +721,9 @@ Las ideas avanzadas se mantendrán en backlog hasta que el shell, las ventanas, 
 - El despliegue del PR #11 completó web/API, pero la prueba real detectó `TypeError: a is not a constructor` al iniciar Three.js. Los fragmentos manuales alteraban el orden de inicialización; el servidor de desarrollo no reproducía el fallo.
 - Corregida la división de Three.js en grupos sin dependencias circulares: fundamentos matemáticos, núcleo, shaders y renderizador. Se conserva la carga diferida, sin silenciar avisos ni elevar el límite de tamaño. La compilación servida por `vite preview` carga el tablero y completa un lanzamiento con consola limpia; se comprobará también el despliegue final.
 
-### Contexto, agentes y skills — 22 de noviembre de 2026
+### Contexto, agentes y skills — 22–23 de noviembre de 2026
 
-- Implantación local del contexto por áreas, seis skills y cuatro revisores acotados; ADRs para decisiones, planes para ejecución y aprendizaje basado en evidencia.
+- Implantación integrada del contexto por áreas, seis skills y cuatro revisores acotados; ADRs para decisiones, planes para ejecución y aprendizaje basado en evidencia.
 - Controles estructurales y pruebas del corpus conectados al CI existente y al pre-commit con lectura del índice. No se instalan hooks de terceros ni se cambian permisos/modelos globales.
 - Fuentes y alcance en [docs/sources.md](docs/sources.md); resultado y continuación en [el plan](docs/plans/sistema-agentes.md).
 - El desarrollo de Pinball continúa; su ficha identifica el prototipo y lo pendiente. La documentación técnica extensa de aplicaciones se mantiene después de finalizarlo.

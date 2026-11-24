@@ -64,7 +64,7 @@ Nunca pegues conexiones completas ni contraseñas en el chat o el repositorio. S
 
 ## Publicación del refuerzo de administración
 
-Aplica `apps/api/drizzle/0002_skinny_ozymandias.sql` con `pnpm --filter @nandoos/api db:migrate` contra la rama de Neon que usa el despliegue, antes de publicar el API. Confirma que el destino y el historial de Drizzle coinciden. La migración añade el contador compartido y rellena la última actividad de las sesiones anteriores con su fecha de creación. Las sesiones antiguas que superen la nueva caducidad requerirán un inicio de sesión.
+Consulta el [estado histórico de la migración](ROADMAP.md#seguridad-de-administración). Para un entorno que aún no la tenga registrada, confirma el destino y el historial de Drizzle, y aplica `apps/api/drizzle/0002_skinny_ozymandias.sql` con `pnpm --filter @nandoos/api db:migrate` antes de publicar el API. La migración añade el contador compartido y rellena la última actividad de las sesiones anteriores con su fecha de creación. Las sesiones antiguas que superen la nueva caducidad requerirán un inicio de sesión.
 
 Tras el despliegue, comprueba el acceso por HTTPS desde el dominio de la web y la cookie `Secure; HttpOnly; SameSite=Lax`. Comprueba también que la consulta de contenido privado devuelve 401 tras cerrar sesión. La primera autenticación correcta actualiza el hash de scrypt. Una vez actualizados los hashes, cualquier versión a la que se revierta debe poder verificar el coste nuevo de scrypt.
 

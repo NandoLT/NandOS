@@ -22,9 +22,10 @@ Al cambiar dependencias o Vite: compilar, servir con preview, abrir el juego, ca
 y soltar la bola, comprobar contador y consola. Tests de motor y build no bastan
 para esta incidencia. No elevar el umbral de avisos para hacer pasar una entrega.
 
-## Siguiente iteración
+## Iteración local en curso
 
-Seguir afinando geometría, mecanismos y aspecto según la referencia; medir problemas
-reales de física. Acordar aceptación de puntuación/misiones cuando se aborde ese
-bloque. Después, documentar técnicamente Paint, Writer y todos los juegos antes
-de otra aplicación, como solicita el propietario. No marcar estos trabajos como hechos.
+La ficha anterior describe el prototipo integrado. La partida clásica y el nuevo
+trazado todavía no están publicados. El plan de la iteración local recoge su
+alcance, el diagnóstico físico y las verificaciones pendientes.
+Después de cerrar Pinball, documentar técnicamente Paint, Writer y los juegos
+antes de iniciar otra aplicación.

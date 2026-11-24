@@ -1,7 +1,7 @@
 # Sistema de agentes de NandOS
 
 Inicio: 22 de noviembre de 2026. Retomado: 23 de noviembre de 2026.
-Estado: implantación verificada; subida e integración autorizadas por el propietario el 23/11/2026.
+Estado: implantación integrada el 23/11/2026; descubrimiento nativo de perfiles pendiente de comprobar.
 
 ## Objetivo y aceptación
 
@@ -49,26 +49,19 @@ restaurar el árbol completo ni perder cambios ajenos. No se publica en esta tar
 - Verificación final tras corregir: `pnpm verify` correcto, 301 pruebas (225 web, 48 API, 13 infraestructura y 15 del corpus), compilación, tipos y lint sin avisos. La ejecución previa de 297 pruebas correspondía al control antes de los cuatro hallazgos y no acredita la versión final.
 - Segunda pasada de Kant sobre las correcciones: sin nuevos hallazgos; 15/15 pruebas en copia temporal. La simulación de pnpm de sus fixtures se complementa con el hook real y lint-staged ejecutados por el principal en índice alternativo.
 - `codex app-server --strict-config --print-startup-config` termina con código 0. Esto acredita aceptación de arranque en la CLI instalada; no demuestra descubrimiento de los perfiles/skills en esta sesión ni aislamiento de los roles. No se imprimieron valores privados.
-- `git diff --check` correcto. No hay cambios de aplicación, datos, servicios ni configuración global. Sin CI remoto, commit, push ni despliegue en esta tarea.
+- `git diff --check` correcto. La verificación local previa a la entrega no cambió código de aplicación, datos, servicios ni configuración global.
 
 ## Continuación
 
-El propietario puede revisar desde AGENTS y docs/development. Para subir, conservar
-esta entrega como un cambio lógico de herramientas/contexto con sus pruebas; abrir
-PR y esperar Verify monorepo. El pre-commit necesita que los archivos de esta nueva
-capa estén preparados juntos, incluido scripts/agents/check.py, porque ejecuta la
-versión del índice. No hace falta arrancar IA local o Neon para verificarla.
 Al abrir una nueva sesión desde la raíz del repositorio, comprobar descubrimiento
 nativo si el cliente permite listar skills/roles; si no, seguir el procedimiento
 explícito documentado. No presentar esa comprobación pendiente como superada.
 Pinball sigue en iteración y la documentación técnica extensa de aplicaciones
 permanece como hito posterior, sin ampliar el catálogo por esta entrega.
 
-## Entrega autorizada — 23 de noviembre de 2026
+## Entrega integrada — 23 de noviembre de 2026
 
-El propietario solicita subir los cambios. Se prepara un único commit de contexto
-y herramientas con sus pruebas, PR y control Verify monorepo antes de integrar.
-La verificación local completa acreditada es de 301 pruebas. La CI de la PR y los
-despliegues posteriores se consultan en GitHub/Vercel; no se dan por aprobados por
-esta anotación previa. Se conserva la comprobación pendiente de descubrimiento
-nativo en otra sesión.
+El propietario autorizó la subida. La [PR #13](https://github.com/NandoLT/NandOS/pull/13)
+se integró en `main` como `e4537cf`. El cierre histórico registra Verify monorepo
+aprobado y despliegues de web y API correctos en Vercel. Esto no acredita el
+descubrimiento nativo de perfiles ni una prueba funcional de las aplicaciones publicadas.

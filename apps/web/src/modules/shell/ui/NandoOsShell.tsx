@@ -1717,7 +1717,7 @@ function DesktopShell() {
       )}
 
       <Suspense fallback={null}>
-        {MascotLab ? <MascotLab /> : <AssistantDock content={portfolioContent} viewport={viewport} onLaunchApp={launchApp} behindWindows={activeWindowId === 'media-player'} />}
+        {MascotLab ? <MascotLab /> : <AssistantDock content={portfolioContent} viewport={viewport} onLaunchApp={launchApp} behindWindows={activeWindowId === 'pinball' || activeWindowId === 'media-player'} />}
       </Suspense>
 
       {notice && <Notice role="status">{notice}</Notice>}

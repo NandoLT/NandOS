@@ -24,8 +24,10 @@ para esta incidencia. No elevar el umbral de avisos para hacer pasar una entrega
 
 ## Iteración local en curso
 
-La ficha anterior describe el prototipo integrado. La partida clásica y el nuevo
-trazado todavía no están publicados. El plan de la iteración local recoge su
-alcance, el diagnóstico físico y las verificaciones pendientes.
+La ficha anterior describe el prototipo integrado. La partida clásica local
+adopta la referencia simplificada del propietario: órbita única, cuatro bumpers,
+dos bancos laterales, slingshots y carriles IN/OUT, sin saucer ni rampa interior.
+El [plan de la iteración local](../plans/pinball-partida-clasica.md) recoge sus
+objetivos, pruebas y punto de continuación.
 Después de cerrar Pinball, documentar técnicamente Paint, Writer y los juegos
 antes de iniciar otra aplicación.

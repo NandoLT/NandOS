@@ -2,6 +2,29 @@
 
 Portfolio web interactivo con estética de sistema operativo.
 
+## En esta página
+
+- **Proyecto:** [Cómo está construido](#cómo-está-construido-nandos) · [Monorepo](#estructura-del-monorepo) · [Sesión de Invitado](#sesión-local-de-invitado) · [Ayuda y wiki pública](#ayuda-y-wiki-pública)
+- **Desarrollo:** [Arranque local](#desarrollo-local) · [Comprobaciones](#comprobaciones-sin-avisos) · [Trabajo asistido y decisiones](#trabajo-asistido-y-decisiones)
+- **Administración:** [Laboratorio de la wiki](#laboratorio-local-de-la-wiki) · [Infraestructura de IA](#infraestructura-local-de-ia) · [Refuerzo de administración](#publicación-del-refuerzo-de-administración)
+
+## Cómo está construido NandOS
+
+Las aplicaciones comparten el escritorio, el sistema de ventanas y los menús,
+pero cada una mantiene su propia lógica de edición o de juego. Estas fichas
+explican las decisiones de implementación y enlazan al código y a sus pruebas:
+
+| Aplicación | Qué explica su ficha |
+| --- | --- |
+| [Buscaminas](docs/games/minesweeper.md) | Cómo se protege la primera jugada, se abren las zonas vacías y se guardan las marcas. |
+| [Solitario](docs/games/solitaire.md) | Cómo se representa la baraja, se validan los movimientos y se deshace sin rebobinar el reloj. |
+| [Writer](docs/apps/writer.md) | Cómo TipTap edita un documento visual y lo guarda como Markdown dentro del Explorador. |
+| [Paint](docs/apps/paint.md) | Cómo se editan píxeles en Canvas, se limita el historial y se guardan los PNG en el navegador. |
+| [Pinball](docs/games/pinball.md) | La arquitectura del prototipo 3D y el estado del tablero, todavía en revisión. |
+
+Para una vista del conjunto, consulta la [arquitectura](docs/architecture.md) y
+el [roadmap](ROADMAP.md).
+
 ## Trabajo asistido y decisiones
 
 El contexto del proyecto empieza en [AGENTS.md](AGENTS.md). Consulta el [mapa de
@@ -88,3 +111,5 @@ Los cambios editoriales se gestionan en Administración > Wiki de nandBot. Publi
 Consulta [ROADMAP.md](./ROADMAP.md) para las decisiones del proyecto.
 
 La sesión pública de Invitado sigue siendo una simulación y no autentica contra el backend. El panel administrativo se abre desde el login y requiere una cuenta creada con una clave inicial secreta; no hay credenciales `admin/admin` por defecto. Consulta [apps/api/README.md](./apps/api/README.md) para configuración y despliegue.
+
+[Volver al índice](#en-esta-página)

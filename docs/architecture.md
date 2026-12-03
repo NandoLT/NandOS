@@ -36,5 +36,6 @@ del chatbot siguen en espera de servidor propio; esta tarea no los habilita.
 No confundir la IA del producto con las herramientas del agente de desarrollo.
 
 Las decisiones de contexto y juegos se conservan en [ADRs](adr/README.md).
-La explicación técnica extensa de Paint, Writer y juegos sigue prevista después
-de terminar Pinball, antes de otra aplicación; estas fichas no la dan por terminada.
+El [índice técnico del README](../README.md#cómo-está-construido-nandos)
+enlaza las fichas de las aplicaciones. La ficha de Pinball se actualizará al
+cerrar el tablero definitivo.

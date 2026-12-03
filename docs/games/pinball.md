@@ -29,5 +29,5 @@ adopta la referencia simplificada del propietario: órbita única, cuatro bumper
 dos bancos laterales, slingshots y carriles IN/OUT, sin saucer ni rampa interior.
 El [plan de la iteración local](../plans/pinball-partida-clasica.md) recoge sus
 objetivos, pruebas y punto de continuación.
-Después de cerrar Pinball, documentar técnicamente Paint, Writer y los juegos
-antes de iniciar otra aplicación.
+Al cerrar el tablero, completar esta ficha con la geometría, los controles y
+las comprobaciones de la versión definitiva.

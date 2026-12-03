@@ -7,8 +7,8 @@ un estudio de diversión de usuarios.
 
 | Aplicación | Código de reglas/motor | Situación |
 | --- | --- | --- |
-| Buscaminas | [domain/minesweeper](../../apps/web/src/modules/applications/domain/minesweeper.ts) | Implementado; PR integrada |
-| Solitario | [domain/solitaire](../../apps/web/src/modules/applications/domain/solitaire.ts) | Implementado; PR integrada |
+| [Buscaminas](minesweeper.md) | [domain/minesweeper](../../apps/web/src/modules/applications/domain/minesweeper.ts) | Implementado; PR integrada |
+| [Solitario](solitaire.md) | [domain/solitaire](../../apps/web/src/modules/applications/domain/solitaire.ts) | Implementado; PR integrada |
 | Pinball | [ficha](pinball.md) | Prototipo jugable publicado; acabado y sistemas pendientes |
 
 ## Brief para otro juego

@@ -26,5 +26,5 @@ para esta incidencia. No elevar el umbral de avisos para hacer pasar una entrega
 
 Seguir afinando geometría, mecanismos y aspecto según la referencia; medir problemas
 reales de física. Acordar aceptación de puntuación/misiones cuando se aborde ese
-bloque. Después, documentar técnicamente Paint, Writer y todos los juegos antes
-de otra aplicación, como solicita el propietario. No marcar estos trabajos como hechos.
+bloque. Al cerrar el tablero, completar esta ficha con la geometría, los controles
+y las comprobaciones de la versión definitiva.

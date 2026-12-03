@@ -50,6 +50,7 @@ const AssistantDock = lazy(() => import('../../assistant/ui/AssistantDock'))
 const WikiReader = lazy(() => import('../../wiki/ui/WikiReader').then((module) => ({ default: module.WikiReader })))
 const PaintWindow = lazy(() => import('../../applications/ui/PaintWindow').then((module) => ({ default: module.PaintWindow })))
 const PinballWindow = lazy(() => import('../../applications/ui/PinballWindow').then((module) => ({ default: module.PinballWindow })))
+const NandwinampWindow = lazy(() => import('../../applications/ui/NandwinampWindow').then((module) => ({ default: module.NandwinampWindow })))
 const SolitaireWindow = lazy(() => import('../../applications/ui/SolitaireWindow').then((module) => ({ default: module.SolitaireWindow })))
 const MinesweeperWindow = lazy(() => import('../../applications/ui/MinesweeperWindow').then((module) => ({ default: module.MinesweeperWindow })))
 const WriterWindow = lazy(() => import('../../applications/ui/WriterWindow').then((module) => ({ default: module.WriterWindow })))
@@ -1115,7 +1116,8 @@ function DesktopShell() {
     if (
       id === 'about' || id === 'recycle-bin' || id === 'settings' ||
       id === 'experience' || id === 'projects' || id === 'skills' || id === 'contact' || id === 'terminal' ||
-      id === 'task-manager' || id === 'calculator' || id === 'minesweeper' || id === 'solitaire' || id === 'pinball'
+      id === 'task-manager' || id === 'calculator' || id === 'minesweeper' || id === 'solitaire' || id === 'pinball' ||
+      id === 'media-player'
     ) {
       openShellWindow(id)
     }
@@ -1384,10 +1386,10 @@ function DesktopShell() {
         <WindowFrame
           key={windowState.id}
           windowState={windowState}
-          fitContent={windowState.id === 'minesweeper'}
+          fitContent={windowState.id === 'minesweeper' || windowState.id === 'media-player'}
           isActive={activeWindowId === windowState.id}
           viewport={viewport}
-          contentStyle={windowState.id === 'file-explorer' || windowState.id === 'writer' || windowState.id === 'terminal' || windowState.id === 'paint' || windowState.id === 'minesweeper' || windowState.id === 'solitaire' || windowState.id === 'pinball'
+          contentStyle={windowState.id === 'file-explorer' || windowState.id === 'writer' || windowState.id === 'terminal' || windowState.id === 'paint' || windowState.id === 'minesweeper' || windowState.id === 'solitaire' || windowState.id === 'pinball' || windowState.id === 'media-player'
             ? { padding: 0, overflow: 'hidden', gridArea: '2 / 1 / -1 / 2' }
             : windowState.id === 'calculator' ? { padding: 0, gridArea: '2 / 1 / -1 / 2' } : undefined}
           onFocus={() => focusWindow(windowState.id)}
@@ -1425,6 +1427,10 @@ function DesktopShell() {
           ) : windowState.id === 'pinball' ? (
             <Suspense fallback={<p role="status">Abriendo Pinball…</p>}>
               <PinballWindow isPaused={windowState.isMinimized} isActive={activeWindowId === 'pinball'} onClose={() => closeShellWindow('pinball')} />
+            </Suspense>
+          ) : windowState.id === 'media-player' ? (
+            <Suspense fallback={<p role="status">Abriendo Nandwinamp…</p>}>
+              <NandwinampWindow />
             </Suspense>
           ) : windowState.id === 'solitaire' ? (
             <Suspense fallback={<p role="status">Abriendo Solitario…</p>}>
@@ -1711,7 +1717,7 @@ function DesktopShell() {
       )}
 
       <Suspense fallback={null}>
-        {MascotLab ? <MascotLab /> : <AssistantDock content={portfolioContent} viewport={viewport} onLaunchApp={launchApp} />}
+        {MascotLab ? <MascotLab /> : <AssistantDock content={portfolioContent} viewport={viewport} onLaunchApp={launchApp} behindWindows={activeWindowId === 'media-player'} />}
       </Suspense>
 
       {notice && <Notice role="status">{notice}</Notice>}

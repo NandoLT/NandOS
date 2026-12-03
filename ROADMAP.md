@@ -80,13 +80,14 @@ Las aplicaciones se registran en un `App Registry` común para alimentar el escr
 - Calculadora estándar con estética de Windows 95, operaciones básicas, porcentaje, memoria y teclado.
 - Solitario Klondike en Accesorios > Juegos: baraja clásica, robo de una/tres cartas, arrastre, deshacer y opciones de juego.
 - Buscaminas clásico disponible en Start > Programas > Accesorios > Juegos, con tres dificultades, campo personalizado y mejores marcas locales.
+- **Nandwinamp**: reproductor de audio inspirado en Winamp en Accesorios > Multimedia. Primera iteración en el [plan de Nandwinamp](docs/plans/nandwinamp.md).
 
 ### Aplicaciones futuras
 
 - Internal Browser.
 - Mail / Contact.
 - mIRC / IRC Chat: cliente IRC real integrado mediante iframe en una ventana de NandOS, con inspiración visual en mIRC.
-- Media Player.
+- Reproductor de vídeo independiente, inspirado en VLC. Nombre y alcance inicial pendientes.
 - Calendar / Timeline.
 - Code Editor.
 - System Information.
@@ -422,7 +423,7 @@ Las ideas avanzadas se mantendrán en backlog hasta que el shell, las ventanas, 
 - Desplegar `apps/api` como Fastify en un proyecto Vercel separado y mantener `apps/web` estático. Un proxy `/api` en el proyecto web conserva el mismo origen del navegador y evita depender de cookies de terceros entre dominios `vercel.app`.
 - Variables de entorno: API (`DATABASE_URL`, `FRONTEND_ORIGIN`, `ADMIN_BOOTSTRAP_KEY`, `BLOB_READ_WRITE_TOKEN`); web (`NANDOS_API_ORIGIN`; `VITE_API_URL` se deja vacío al usar el proxy). Aplicar migraciones antes de habilitar el panel y configurar correctamente Production/Preview.
 - Las preferencias de interacción del visitante siguen en `localStorage`; nunca se trasladan a la base de datos del portfolio.
-- Próximas mejoras del panel: historial/restauración de revisiones de contenido, vista previa antes de publicar, configuración editorial de themes y auditoría de cambios.
+- Posibilidades pendientes del panel: historial/restauración de revisiones, configuración editorial de themes y auditoría de cambios. La **vista previa editorial del portfolio** queda como opción sin fecha: mostrar en privado el borrador con los mismos componentes que ve un visitante, sin publicar. El editor de la wiki ya tiene su propia vista previa Markdown.
 
 ## Próximo bloque — asistente de escritorio y wiki con RAG
 
@@ -504,7 +505,7 @@ Las ideas avanzadas se mantendrán en backlog hasta que el shell, las ventanas, 
 ### Decisión vigente — RAG en espera del servidor doméstico (4 de noviembre de 2026)
 
 - Decisión explícita de Fernando: mantener WEB y backend API en Vercel, datos base/wiki en Neon y almacenamiento de CV existente, usando los planes gratuitos dentro de sus cuotas. No prometer coste cero ilimitado, contratar un VPS o activar servicios/modelos de pago. Las alternativas de alojamiento del apartado siguiente se conservan como referencia, no como decisiones de contratación.
-- Posponer la apertura del RAG y la elección/integración de conversación hasta montar el servidor local dedicado en casa. Reutilizar allí Qdrant, LiteLLM, inferencia de embeddings y worker. Mantener los guardarraíles locales y el estado «Sin configurar» de producción; no exponer la infraestructura local actual a visitantes.
+- El RAG público queda como opción sin fecha. Solo retomar la apertura y la elección de conversación si el propietario decide hacerlo y dispone del servidor local dedicado. Reutilizar allí Qdrant, LiteLLM, inferencia de embeddings y worker. Mantener los guardarraíles locales y el estado «Sin configurar» de producción; no exponer la infraestructura local actual a visitantes.
 - System One sigue como ampliación futura a evaluar: Jev u otro modelo decisional, sin proveedor elegido. Separar clasificación, recuperación y generación, y mantener las políticas de fuentes y abstención incluso en conversación general.
 - Mientras el chat está en standby, conservar la mascota, preguntas frecuentes y respuestas de demostración. Sustituir el aviso antiguo por un icono de advertencia, «Chatbot en proceso» y tag «+ información». Al pulsar, abrir un modal retro que explique el estado real, wiki publicada/Neon, RAG/Qdrant, LiteLLM, posible System One y dependencia del servidor doméstico, sin presentar capacidades futuras como activas ni fijar una fecha.
 - Interacción del aviso: tag accesible por teclado y táctil, ayuda breve al hover sin abrir un modal ni robar foco automáticamente, detalle en la capa superior del navegador para no recortarse por el scroll del chat, contenido con scroll propio y tamaño acotado a la pantalla. Cerrar con botón/«Entendido» o Escape sin cerrar el chat; devolver foco al tag. Estado únicamente en memoria y destrucción al cerrar el chat/sesión.

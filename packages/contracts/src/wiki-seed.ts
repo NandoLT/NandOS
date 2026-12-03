@@ -28,7 +28,7 @@ Los submenús se colocan donde hay espacio. Las funciones futuras muestran un av
 - **Portfolio:** About Me, Experiencia, Proyectos, Habilidades, CV y Contacto.
 - **Accesorios:** Calculadora, Calendar (futuro), Paint y Writer.
 - **Accesorios > Juegos:** Buscaminas, Solitario y el prototipo jugable de Pinball.
-- **Accesorios > Multimedia:** Media Player (futuro).
+- **Accesorios > Multimedia:** Nandwinamp.
 - **Accesorios > Herramientas del sistema:** Administrador de tareas y Papelera de reciclaje.
 - **Internet:** Nando Browser y Mail (futuros).
 - **Desarrollo:** Code Editor (futuro).
@@ -121,7 +121,7 @@ const apps: Array<[string, string, string, boolean]> = [
   ['calculator', 'Calculadora', 'Calculadora estándar con operaciones básicas, porcentajes, raíz cuadrada, inverso y memoria. Funciona con los botones o con el teclado.', true],
   ['browser', 'Nando Browser', 'Propuesta de navegador retro dentro de NandOS para explorar contenido y enlaces de la experiencia.', false],
   ['mail', 'Mail', 'Propuesta de aplicación de correo/contacto con interfaz retro. Hoy el contacto se realiza desde la sección Contacto.', false],
-  ['media-player', 'Media Player', 'Propuesta de reproductor multimedia con aspecto clásico.', false],
+  ['media-player', 'Nandwinamp', 'Reproductor de audio inspirado en Winamp. Añade pistas de tu dispositivo con el selector de archivos. La lista se mantiene al minimizar; cerrar Nandwinamp o salir de Invitado detiene la música y borra la lista. Los archivos no se suben ni se copian al Explorador. La compatibilidad de audio depende del navegador.', true],
   ['calendar', 'Calendar', 'Propuesta de calendario de escritorio. No implica integración con agendas externas ni reservas disponibles.', false],
   ['code-editor', 'Code Editor', 'Propuesta de editor de código retro para mostrar o explorar ejemplos. No ofrece ejecución de código por ahora.', false],
   ['minesweeper', 'Buscaminas', 'Juego clásico disponible en Start > Programas > Accesorios > Juegos. Incluye tres dificultades, campo personalizado, banderas, interrogaciones, cronómetro y mejores marcas locales. La primera casilla es segura. Usa clic para descubrir, botón derecho o F para marcar; en móvil activa Banderas. Pulsa la carita o F2 para empezar otra partida.', true],

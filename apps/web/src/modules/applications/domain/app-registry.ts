@@ -42,7 +42,7 @@ export const appRegistry: RegisteredApp[] = [
   { id: 'calculator', name: 'Calculadora', windowTitle: 'Calculadora', icon: '🧮', status: 'available' },
   { id: 'browser', name: 'Nando Browser', windowTitle: 'Nando Browser', icon: '🌐', status: 'coming-soon' },
   { id: 'mail', name: 'Mail', windowTitle: 'Correo', icon: '✉️', status: 'coming-soon' },
-  { id: 'media-player', name: 'Media Player', windowTitle: 'Reproductor multimedia', icon: '🎵', status: 'coming-soon' },
+  { id: 'media-player', name: 'Nandwinamp', windowTitle: 'Nandwinamp', icon: '🎵', status: 'available' },
   { id: 'calendar', name: 'Calendar', windowTitle: 'Calendario', icon: '📅', status: 'coming-soon' },
   { id: 'code-editor', name: 'Code Editor', windowTitle: 'Editor de código', icon: '🧑‍💻', status: 'coming-soon' },
   { id: 'solitaire', name: 'Solitario', windowTitle: 'Solitario', icon: '🃏', status: 'available' },

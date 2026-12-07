@@ -139,12 +139,15 @@ export function PinballWindow({ isPaused, isActive, onClose }: { isPaused: boole
       if (event.code === 'F2') { event.preventDefault(); restart(); return }
       if (event.code === 'KeyP') { event.preventDefault(); if (!event.repeat) setManualPause((value) => !value); return }
       const name = keyControl(event.code)
-      if (name) { event.preventDefault(); control(name, event.code, true) }
+      if (name && !paused && !gameOver) { event.preventDefault(); control(name, event.code, true) }
     }
-    const up = (event: KeyboardEvent) => { const name = keyControl(event.code); if (name) { event.preventDefault(); control(name, event.code, false) } }
+    const up = (event: KeyboardEvent) => {
+      const name = keyControl(event.code)
+      if (name && sources.current[name].has(event.code)) { event.preventDefault(); control(name, event.code, false) }
+    }
     window.addEventListener('keydown', down); window.addEventListener('keyup', up)
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
-  }, [isActive, isPaused, control, restart])
+  }, [isActive, isPaused, paused, gameOver, control, restart])
   return <Panel ref={panel} tabIndex={0} aria-label="Juego de Pinball"
     onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) clear() }}>
     <AppMenuBar label="Menús de Pinball" onOpen={clear} menus={[

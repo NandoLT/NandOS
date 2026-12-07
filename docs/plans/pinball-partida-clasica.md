@@ -122,3 +122,14 @@ El 28/11 el propietario autorizó subir esta versión como punto de partida y
 dejó pendiente el acabado. En la próxima sesión aportará un boceto a lápiz:
 usarlo para ajustar distribución, lectura de la bola y tacto, y repetir las
 comprobaciones de física y de la compilación servida antes de cerrar Pinball.
+
+## Publicación — 07/12/2026
+
+El propietario autoriza llevar la revisión a producción. Se integra sobre el
+`main` que ya contiene Nandwinamp, conservando el acceso al lanzador de Pinball y
+a los mandos de Nandwinamp por delante de nandBot. La entrega requiere Verify
+monorepo y comprobar ambos juegos de controles en el artefacto servido, además
+de una prueba de ambos programas en el dominio público.
+
+No hay migraciones. Si la revisión causa una regresión en producción, revertir
+los commits de Pinball mediante PR sobre `main` conserva Nandwinamp y los datos.

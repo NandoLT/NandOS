@@ -81,7 +81,7 @@ Las aplicaciones se registran en un `App Registry` común para alimentar el escr
 - Solitario Klondike en Accesorios > Juegos: baraja clásica, robo de una/tres cartas, arrastre, deshacer y opciones de juego.
 - Buscaminas clásico disponible en Start > Programas > Accesorios > Juegos, con tres dificultades, campo personalizado y mejores marcas locales.
 - **Nandwinamp**: reproductor de audio inspirado en Winamp en Accesorios > Multimedia. Primera iteración en el [plan de Nandwinamp](docs/plans/nandwinamp.md).
-- [Pinball](docs/games/pinball.md): prototipo 3D jugable integrado en Accesorios > Juegos. La partida clásica y el nuevo trazado siguen en iteración local.
+- [Pinball](docs/games/pinball.md): prototipo 3D con partida clásica y ensayo libre en Accesorios > Juegos. Acabado del tablero pendiente.
 
 ### Aplicaciones futuras
 

@@ -22,7 +22,7 @@ export const programMenu: ProgramMenuItem[] = [
   folder('accessories', 'Accesorios', [
     folder('system-tools', 'Herramientas del sistema', [app('task-manager'), app('recycle-bin')]),
     folder('games', 'Juegos', [app('minesweeper'), app('solitaire'), app('pinball')]),
-    folder('multimedia', 'Multimedia', [app('media-player')]),
+    folder('multimedia', 'Multimedia', [app('media-player'), app('video-player')]),
     app('calculator'), app('calendar'), app('paint'), app('writer'),
   ]),
   folder('internet', 'Internet', [app('browser'), app('mail')]),

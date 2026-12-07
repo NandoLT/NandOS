@@ -81,13 +81,13 @@ Las aplicaciones se registran en un `App Registry` común para alimentar el escr
 - Solitario Klondike en Accesorios > Juegos: baraja clásica, robo de una/tres cartas, arrastre, deshacer y opciones de juego.
 - Buscaminas clásico disponible en Start > Programas > Accesorios > Juegos, con tres dificultades, campo personalizado y mejores marcas locales.
 - **Nandwinamp**: reproductor de audio inspirado en Winamp en Accesorios > Multimedia. Primera iteración en el [plan de Nandwinamp](docs/plans/nandwinamp.md).
+- **NandOS Media Player**: reproductor independiente inspirado en Windows Media Player. Primera [iteración local](docs/plans/nandos-media-player.md) para vídeo y audio.
 
 ### Aplicaciones futuras
 
 - Internal Browser.
 - Mail / Contact.
 - mIRC / IRC Chat: cliente IRC real integrado mediante iframe en una ventana de NandOS, con inspiración visual en mIRC.
-- Reproductor de vídeo independiente, inspirado en VLC. Nombre y alcance inicial pendientes.
 - Calendar / Timeline.
 - Code Editor.
 - System Information.

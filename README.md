@@ -48,7 +48,7 @@ pnpm --filter @nandoos/contracts build
 pnpm --filter @nandoos/web dev --host 127.0.0.1 --port 4173
 ```
 
-Abre `http://127.0.0.1:4173/?wiki=1`. Esta ruta solo existe en desarrollo. Precarga 37 artículos de ejemplo como borradores y permite probar categorías, búsqueda, Markdown con vista previa y los flujos de guardar, publicar y retirar publicación. Usa memoria aislada: todo se reinicia al recargar y no se modifica el asistente ni el contenido publicado. No uses este laboratorio para conservar trabajo editorial definitivo.
+Abre `http://127.0.0.1:4173/?wiki=1`. Esta ruta solo existe en desarrollo. Precarga los artículos de ejemplo como borradores y permite probar categorías, búsqueda, Markdown con vista previa y los flujos de guardar, publicar y retirar publicación. Usa memoria aislada: todo se reinicia al recargar y no se modifica el asistente ni el contenido publicado. No uses este laboratorio para conservar trabajo editorial definitivo.
 
 El panel autenticado incorpora «Wiki de nandBot» con el mismo editor y un adaptador HTTP real. El backend valida las sesiones y el origen de escritura. La tabla `wiki_articles` conserva borrador y versión publicada por separado; la lectura pública nunca devuelve borradores. Las revisiones detectan conflictos entre ediciones. El importador inicial solo añade artículos ausentes y no sobrescribe ediciones.
 

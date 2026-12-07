@@ -18,6 +18,7 @@ export type AppId =
   | 'browser'
   | 'mail'
   | 'media-player'
+  | 'video-player'
   | 'calendar'
   | 'code-editor'
   | 'minesweeper'

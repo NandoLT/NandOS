@@ -83,9 +83,9 @@ function ToolIcon({ kind }: { kind: 'chat' | 'hide' }) {
   </svg>
 }
 
-interface Props { content: PortfolioContent; viewport: WindowBounds; onLaunchApp(id: AppId): void; service?: AssistantService; behindWindows?: boolean }
+interface Props { content: PortfolioContent; viewport: WindowBounds; onLaunchApp(id: AppId): void; service?: AssistantService; behindWindows?: boolean; hideChat?: boolean }
 
-export default function AssistantDock({ content, viewport, onLaunchApp, service = demoAssistant, behindWindows = false }: Props) {
+export default function AssistantDock({ content, viewport, onLaunchApp, service = demoAssistant, behindWindows = false, hideChat = false }: Props) {
   const { visible, chatOpen, messages, mode, show, hide, openChat, closeChat } = useAssistantStore()
   const [draft, setDraft] = useState('')
   const controller = useRef<MascotController | null>(null)
@@ -152,8 +152,8 @@ export default function AssistantDock({ content, viewport, onLaunchApp, service 
         <SvgMascot paused={reducedMotion} onReady={onReady} onStateChange={onStateChange} />
       </Entrance>}
     </Dock>
-    {chatOpen && visible ? <AssistantChat viewport={viewport} messages={messages} source={mode} draft={draft} pending={conversation.pending} error={conversation.error}
+    {chatOpen && visible ? <div hidden={hideChat}><AssistantChat viewport={viewport} messages={messages} source={mode} draft={draft} pending={conversation.pending} error={conversation.error}
       onDraft={setDraft} onSend={send} onClear={resetConversation} onClose={returnToMascot}
-      onLaunchApp={(id) => { closeConversation(); onLaunchApp(id) }} /> : null}
+      onLaunchApp={(id) => { closeConversation(); onLaunchApp(id) }} /></div> : null}
   </>
 }

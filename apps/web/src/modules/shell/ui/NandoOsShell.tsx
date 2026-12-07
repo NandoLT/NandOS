@@ -35,6 +35,7 @@ import { ABOUT_ME_ICON } from '../../../shared/lib/app-icons'
 import { useGuestProfile } from '../application/guest-profile.store'
 import { useShellStore } from '../application/shell.store'
 import { findNearestDesktopGridPosition } from '../domain/desktop-grid'
+import { fitGameWindowBounds } from '../domain/game-window-bounds'
 import type { DesktopPosition, DesktopSystemItemId, UserDesktopItem, WindowBounds, WindowId } from '../domain/types'
 import { WindowFrame } from './WindowFrame'
 import { ProgramMenu } from './ProgramMenu'
@@ -51,6 +52,7 @@ const WikiReader = lazy(() => import('../../wiki/ui/WikiReader').then((module) =
 const PaintWindow = lazy(() => import('../../applications/ui/PaintWindow').then((module) => ({ default: module.PaintWindow })))
 const PinballWindow = lazy(() => import('../../applications/ui/PinballWindow').then((module) => ({ default: module.PinballWindow })))
 const NandwinampWindow = lazy(() => import('../../applications/ui/NandwinampWindow').then((module) => ({ default: module.NandwinampWindow })))
+const MediaPlayerWindow = lazy(() => import('../../applications/ui/MediaPlayerWindow').then((module) => ({ default: module.MediaPlayerWindow })))
 const SolitaireWindow = lazy(() => import('../../applications/ui/SolitaireWindow').then((module) => ({ default: module.SolitaireWindow })))
 const MinesweeperWindow = lazy(() => import('../../applications/ui/MinesweeperWindow').then((module) => ({ default: module.MinesweeperWindow })))
 const WriterWindow = lazy(() => import('../../applications/ui/WriterWindow').then((module) => ({ default: module.WriterWindow })))
@@ -1117,7 +1119,7 @@ function DesktopShell() {
       id === 'about' || id === 'recycle-bin' || id === 'settings' ||
       id === 'experience' || id === 'projects' || id === 'skills' || id === 'contact' || id === 'terminal' ||
       id === 'task-manager' || id === 'calculator' || id === 'minesweeper' || id === 'solitaire' || id === 'pinball' ||
-      id === 'media-player'
+      id === 'media-player' || id === 'video-player'
     ) {
       openShellWindow(id)
     }
@@ -1279,6 +1281,7 @@ function DesktopShell() {
     )
   }
 
+  const maximizedBounds = { x: 4, y: 4, width: viewport.width - 8, height: viewport.height - 8 }
   const systemShortcuts: Array<{
     id: DesktopSystemItemId
     label: string
@@ -1385,24 +1388,20 @@ function DesktopShell() {
       {windows.map((windowState) => (
         <WindowFrame
           key={windowState.id}
-          windowState={windowState}
+          windowState={windowState.id === 'video-player' ? {
+            ...windowState,
+            bounds: windowState.isMaximized ? maximizedBounds : fitGameWindowBounds(windowState.bounds, viewport),
+          } : windowState}
           fitContent={windowState.id === 'minesweeper' || windowState.id === 'media-player'}
           isActive={activeWindowId === windowState.id}
           viewport={viewport}
-          contentStyle={windowState.id === 'file-explorer' || windowState.id === 'writer' || windowState.id === 'terminal' || windowState.id === 'paint' || windowState.id === 'minesweeper' || windowState.id === 'solitaire' || windowState.id === 'pinball' || windowState.id === 'media-player'
+          contentStyle={windowState.id === 'file-explorer' || windowState.id === 'writer' || windowState.id === 'terminal' || windowState.id === 'paint' || windowState.id === 'minesweeper' || windowState.id === 'solitaire' || windowState.id === 'pinball' || windowState.id === 'media-player' || windowState.id === 'video-player'
             ? { padding: 0, overflow: 'hidden', gridArea: '2 / 1 / -1 / 2' }
             : windowState.id === 'calculator' ? { padding: 0, gridArea: '2 / 1 / -1 / 2' } : undefined}
           onFocus={() => focusWindow(windowState.id)}
           onClose={() => closeShellWindow(windowState.id)}
           onMinimize={() => minimizeWindow(windowState.id)}
-          onMaximize={() =>
-            toggleMaximize(windowState.id, {
-              x: 4,
-              y: 4,
-              width: viewport.width - 8,
-              height: viewport.height - 8,
-            })
-          }
+          onMaximize={() => toggleMaximize(windowState.id, maximizedBounds)}
           onMove={(x, y) => moveWindow(windowState.id, x, y)}
           onResize={(width, height) => resizeWindow(windowState.id, width, height)}
         >
@@ -1431,6 +1430,10 @@ function DesktopShell() {
           ) : windowState.id === 'media-player' ? (
             <Suspense fallback={<p role="status">Abriendo Nandwinamp…</p>}>
               <NandwinampWindow />
+            </Suspense>
+          ) : windowState.id === 'video-player' ? (
+            <Suspense fallback={<p role="status">Abriendo NandOS Media Player…</p>}>
+              <MediaPlayerWindow minimized={windowState.isMinimized} />
             </Suspense>
           ) : windowState.id === 'solitaire' ? (
             <Suspense fallback={<p role="status">Abriendo Solitario…</p>}>
@@ -1717,7 +1720,9 @@ function DesktopShell() {
       )}
 
       <Suspense fallback={null}>
-        {MascotLab ? <MascotLab /> : <AssistantDock content={portfolioContent} viewport={viewport} onLaunchApp={launchApp} behindWindows={activeWindowId === 'media-player'} />}
+        {MascotLab ? <MascotLab /> : <AssistantDock content={portfolioContent} viewport={viewport} onLaunchApp={launchApp}
+          behindWindows={activeWindowId === 'media-player' || activeWindowId === 'video-player'}
+          hideChat={activeWindowId === 'video-player' && (viewport.width <= 640 || viewport.height <= 420)} />}
       </Suspense>
 
       {notice && <Notice role="status">{notice}</Notice>}

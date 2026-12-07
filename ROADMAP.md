@@ -673,11 +673,11 @@ Las ideas avanzadas se mantendrán en backlog hasta que el shell, las ventanas, 
 - Fuentes técnicas: [React Three Fiber](https://r3f.docs.pmnd.rs/getting-started/introduction), [CCD de Rapier](https://rapier.rs/docs/user_guides/javascript/rigid_body_ccd/), [reloj usado por Fiber 9.8.2](https://github.com/pmndrs/react-three-fiber/blob/v9.8.2/packages/fiber/src/core/store.ts) y [deprecación de Clock desde Three.js r183](https://github.com/mrdoob/three.js/blob/r185/src/core/Clock.js).
 - Punto de recuperación: rama `feat/pinball-prototype`, prototipo local listo para revisión. Siguiente paso: depurar el tacto con el propietario antes de incorporar puntuación, bolas, sonido, rampas o misiones. No subir ni desplegar en esta iteración.
 
-### Documentación técnica de las aplicaciones — después de Pinball
+### Documentación técnica de las aplicaciones
 
 - Antes de pasar a la siguiente aplicación, crear un apartado de documentación del proyecto que explique cómo se han construido las implementaciones especiales: Paint, Writer, Buscaminas, Solitario, Pinball y otras aplicaciones con lógica propia.
 - Incluir arquitectura y componentes reutilizados, modelo de datos/estado, algoritmos y decisiones relevantes, persistencia, interacción de teclado/táctil, limitaciones y pruebas; enlaces al código y diagramas cuando ayuden.
-- Registrar ahora el trabajo pendiente. Redactar este bloque al terminar Pinball para reflejar la implementación final.
+- El [índice técnico del README](README.md#cómo-está-construido-nandos) reúne las fichas de Buscaminas, Solitario, Writer y Paint. La ficha de Pinball se completará después de cerrar su diseño.
 
 ### Pinball — distribución y acabado Space Cadet
 

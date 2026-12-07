@@ -49,3 +49,7 @@ incorporar Pinball ni la revisión general del README. La entrega requiere
 Verify monorepo y comprobar la reproducción desde el dominio público.
 No requiere migraciones ni publica artículos de la wiki. Para retirar la
 versión, revertir su commit mediante PR.
+
+La revisión de publicación detectó que un chat maximizado a 650 × 475 podía
+tapar por completo al reproductor. El chat se oculta también cuando el
+reproductor activo ocupa toda el área útil, y reaparece al minimizarlo o cerrarlo.

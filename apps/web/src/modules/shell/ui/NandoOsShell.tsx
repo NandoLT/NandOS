@@ -1282,6 +1282,12 @@ function DesktopShell() {
   }
 
   const maximizedBounds = { x: 4, y: 4, width: viewport.width - 8, height: viewport.height - 8 }
+  const activeVideo = windows.find((windowState) => windowState.id === 'video-player' && windowState.id === activeWindowId)
+  const videoBounds = activeVideo && fitGameWindowBounds(activeVideo.bounds, viewport)
+  const hideChatForVideo = !!videoBounds && (
+    activeVideo?.isMaximized || viewport.width <= 640 || viewport.height <= 420 ||
+    (videoBounds.width >= maximizedBounds.width - 8 && videoBounds.height >= maximizedBounds.height - 8)
+  )
   const systemShortcuts: Array<{
     id: DesktopSystemItemId
     label: string
@@ -1722,7 +1728,7 @@ function DesktopShell() {
       <Suspense fallback={null}>
         {MascotLab ? <MascotLab /> : <AssistantDock content={portfolioContent} viewport={viewport} onLaunchApp={launchApp}
           behindWindows={activeWindowId === 'media-player' || activeWindowId === 'video-player'}
-          hideChat={activeWindowId === 'video-player' && (viewport.width <= 640 || viewport.height <= 420)} />}
+          hideChat={hideChatForVideo} />}
       </Suspense>
 
       {notice && <Notice role="status">{notice}</Notice>}

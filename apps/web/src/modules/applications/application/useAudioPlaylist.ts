@@ -1,24 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
-
-const audioExtensions = ['mp3', 'wav', 'flac', 'ogg', 'oga', 'opus', 'm4a', 'aac', 'aif', 'aiff', 'weba']
-export const audioFileAccept = ['audio/*', ...audioExtensions.map((ext) => `.${ext}`)].join(',')
-
-function isAudioFile(file: File) {
-  if (file.type.startsWith('audio/')) return true
-  const extension = file.name.split('.').at(-1)?.toLowerCase()
-  const genericType = !file.type || file.type === 'application/octet-stream' || file.type === 'application/ogg'
-  return Boolean(genericType && extension && audioExtensions.includes(extension))
-}
-
-function unload(audio: HTMLAudioElement | null, url: string | null) {
-  if (audio?.hasAttribute('src')) {
-    audio.pause()
-    audio.removeAttribute('src')
-    audio.load()
-  }
-  if (url) URL.revokeObjectURL(url)
-}
+import { localMediaKind, releaseLocalMedia } from '../infrastructure/local-media'
 
 export function useAudioPlaylist(audioRef: RefObject<HTMLAudioElement | null>) {
   const mediaSession = useRef({ url: null as string | null, attempt: 0 })
@@ -41,7 +23,7 @@ export function useAudioPlaylist(audioRef: RefObject<HTMLAudioElement | null>) {
       session.attempt++
       const url = session.url
       session.url = null
-      unload(audio, url)
+      releaseLocalMedia(audio, url)
     }
   }, [audioRef])
 
@@ -92,7 +74,7 @@ export function useAudioPlaylist(audioRef: RefObject<HTMLAudioElement | null>) {
   }
 
   const addFiles = (files: File[]) => {
-    const accepted = files.filter(isAudioFile)
+    const accepted = files.filter((file) => localMediaKind(file) === 'audio')
     const additions = accepted.map((file) => ({ id: nextId.current++, file }))
     if (additions.length) setTracks((current) => [...current, ...additions])
     if (accepted.length && selected === null) loadTrack(accepted[0], tracks.length, false)
@@ -138,7 +120,7 @@ export function useAudioPlaylist(audioRef: RefObject<HTMLAudioElement | null>) {
     session.attempt++
     const url = session.url
     session.url = null
-    unload(audioRef.current, url)
+    releaseLocalMedia(audioRef.current, url)
     setTracks([])
     setSelected(null)
     setPlaying(false)

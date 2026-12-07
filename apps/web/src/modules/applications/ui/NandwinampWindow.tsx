@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import styled from '@emotion/styled'
 import { AppMenuBar } from '../../../shared/ui/AppMenuBar'
-import { audioFileAccept, useAudioPlaylist } from '../application/useAudioPlaylist'
+import { useAudioPlaylist } from '../application/useAudioPlaylist'
+import { audioFileAccept } from '../infrastructure/local-media'
 
 const Player = styled.div`
   display: grid;

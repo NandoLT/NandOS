@@ -96,6 +96,7 @@ const windowMetadata: Record<WindowId, { title: string; icon: string }> = {
   pinball: { title: 'Pinball', icon: '🪩' },
   solitaire: { title: 'Solitario', icon: '🃏' },
   'media-player': { title: 'Nandwinamp', icon: '🎵' },
+  'video-player': { title: 'NandOS Media Player', icon: '🎬' },
   'task-manager': { title: 'Administrador de tareas', icon: '📊' },
 }
 
@@ -115,6 +116,10 @@ function createWindow(id: WindowId, zIndex: number): WindowState {
     })
     : id === 'media-player'
     ? fitGameWindowBounds({ ...defaultBounds, width: 392, height: 416 }, {
+      x: 0, y: 0, width: window.innerWidth, height: window.innerHeight - TASKBAR_HEIGHT,
+    })
+    : id === 'video-player'
+    ? fitGameWindowBounds({ ...defaultBounds, width: 680, height: 470 }, {
       x: 0, y: 0, width: window.innerWidth, height: window.innerHeight - TASKBAR_HEIGHT,
     })
     : id === 'minesweeper'
